@@ -560,6 +560,25 @@ footer {
     color: #ff6b6b;
 }
 
+.note-box {
+    list-style: none;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.note-box li::before {
+    content: "ℹ ";
+    color: #4dabf7;
+}
+
+.search-box label .optional {
+    font-size: 13px;
+    font-weight: 400;
+    color: #999;
+}
+
 /* ==================================
    Copy Button
    ================================== */

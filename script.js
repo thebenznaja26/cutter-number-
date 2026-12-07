@@ -162,6 +162,11 @@ function buildIndex(data, type) {
     return { entries, keys, anchors, exact, aliasExact, cmp, fold };
 }
 
+function hasExactName(index, name) {
+    const f = index.fold(name.replace(/\s*,\s*/g, ', '));
+    return index.exact.has(f) || index.aliasExact.has(f);
+}
+
 /** คืนค่า { index, exact } หรือ null ถ้าชื่ออยู่ก่อนรายการแรกของตาราง */
 function searchIndex(index, query) {
     const { keys, anchors, exact, aliasExact, cmp, fold } = index;
@@ -187,6 +192,68 @@ function searchIndex(index, query) {
         if (cmp(keys[j], query) <= 0 && cmp(keys[j], keys[best]) >= 0) best = j;
     }
     return { index: best, exact: cmp(keys[best], query) === 0 };
+}
+
+// ---------- คำนำหน้าชื่อผู้แต่งภาษาไทย ----------
+
+/*
+ * ไม่ตัด: พระ, พระยา, หลวง, ขุน, คุณ, สมเด็จ
+ * เพราะการลงรายการภาษาไทยใช้คำเหล่านี้เป็นส่วนหนึ่งของชื่อ และมีอยู่ในตาราง
+ */
+const THAI_TITLE_WORDS = [
+    'ผู้ช่วยศาสตราจารย์', 'รองศาสตราจารย์', 'ศาสตราจารย์เกียรติคุณ', 'ศาสตราจารย์',
+    'ทันตแพทย์หญิง', 'ทันตแพทย์', 'เภสัชกรหญิง', 'เภสัชกร', 'นายแพทย์', 'แพทย์หญิง',
+    'สัตวแพทย์หญิง', 'สัตวแพทย์', 'ดอกเตอร์',
+    'หม่อมราชวงศ์', 'หม่อมหลวง', 'หม่อมเจ้า', 'ท่านผู้หญิง', 'คุณหญิง',
+    'ว่าที่ร้อยตรีหญิง', 'ว่าที่ร้อยตรี',
+    'พลตำรวจเอก', 'พลตำรวจโท', 'พลตำรวจตรี', 'พันตำรวจเอก', 'พันตำรวจโท', 'พันตำรวจตรี',
+    'ร้อยตำรวจเอก', 'ร้อยตำรวจโท', 'ร้อยตำรวจตรี', 'ดาบตำรวจ',
+    'พลอากาศเอก', 'พลอากาศโท', 'พลอากาศตรี', 'นาวาอากาศเอก', 'นาวาอากาศโท', 'นาวาอากาศตรี',
+    'พลเรือเอก', 'พลเรือโท', 'พลเรือตรี', 'นาวาเอก', 'นาวาโท', 'นาวาตรี',
+    'พลเอก', 'พลโท', 'พลตรี', 'พันเอก', 'พันโท', 'พันตรี', 'ร้อยเอก', 'ร้อยโท', 'ร้อยตรี',
+    'จ่าสิบเอก', 'จ่าสิบโท', 'จ่าสิบตรี', 'สิบเอก', 'สิบโท', 'สิบตรี',
+    'เด็กชาย', 'เด็กหญิง', 'นางสาว', 'นาง', 'นาย',
+].sort((a, b) => b.length - a.length);
+
+// คำย่อที่มีจุด เช่น ดร. ผศ. ม.ร.ว. พล.ต.อ. น.ส. (ในตารางไม่มีชื่อที่มีจุด จึงตัดได้เสมอ)
+const THAI_ABBREV = /^(?:[\u0E00-\u0E7F]{1,5}\.\s*)+/;
+
+/**
+ * ตัดคำนำหน้าชื่อ คืนค่า { name, removed: [...] }
+ * hasExact(name) ใช้ตรวจว่าชื่อเต็มตรงกับตารางหรือไม่ (เช่น "นางนวล", "นายิกา") ถ้าตรงจะไม่ตัด
+ */
+function stripThaiTitles(raw, hasExact) {
+    let name = cleanSpaces(raw);
+    const removed = [];
+    for (let guard = 0; guard < 6; guard++) {
+        if (hasExact && hasExact(name)) break;
+        const abbr = name.match(THAI_ABBREV);
+        if (abbr && abbr[0].length < name.length) {
+            removed.push(abbr[0].trim());
+            name = name.slice(abbr[0].length).trim();
+            continue;
+        }
+        const word = THAI_TITLE_WORDS.find((w) => name.startsWith(w) && name.length >= w.length + 2);
+        if (!word) break;
+        removed.push(word);
+        name = name.slice(word.length).trim();
+    }
+    return { name, removed };
+}
+
+// ---------- อักษรชื่อเรื่อง (Work mark) ----------
+
+/**
+ * ภาษาไทย: พยัญชนะตัวแรก (ข้ามสระหน้า เ แ โ ใ ไ) เช่น "เรื่องเล่า" → ร
+ * ภาษาอังกฤษ: ข้าม A, An, The แล้วใช้อักษรตัวแรกพิมพ์เล็ก เช่น "The Hobbit" → h
+ */
+function workMark(title) {
+    const t = stripLatinDiacritics(cleanSpaces(title || '')).replace(/^(a|an|the)\s+/i, '');
+    for (const ch of t) {
+        if (/[ก-ฮ]/.test(ch)) return ch;
+        if (/[A-Za-z]/.test(ch)) return ch.toLowerCase();
+    }
+    return '';
 }
 
 // ---------- LC Cutter ----------
@@ -250,6 +317,8 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     const mainLabel = $('mainLabel');
     const mainName = $('mainName');
     const matchBadge = $('matchBadge');
+    const titleInput = $('titleInput');
+    const noteBox = $('noteBox');
 
     const indexes = { thai: null, sanborn: null };
     const loadFailed = { thai: false, sanborn: false };
@@ -299,11 +368,34 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
         resultDisplay.textContent = text;
         copyWrapper.hidden = true;
         setBadge(null);
+        setNotes([]);
     }
 
-    function showResult({ cutter, name, label, prev, next, withContext }) {
+    function setNotes(notes) {
+        noteBox.hidden = notes.length === 0;
+        noteBox.textContent = '';
+        notes.forEach((n) => {
+            const li = document.createElement('li');
+            li.textContent = n;
+            noteBox.appendChild(li);
+        });
+    }
+
+    /** เติมอักษรชื่อเรื่องท้ายเลข และคืนข้อความอธิบาย */
+    function withWorkMark(cutter) {
+        const title = cleanSpaces(titleInput.value);
+        if (!title) return { full: cutter, note: null };
+        const mark = workMark(title);
+        if (!mark) return { full: cutter, note: 'ไม่พบตัวอักษรในชื่อเรื่อง จึงไม่ได้เติมอักษรชื่อเรื่อง' };
+        return { full: cutter + mark, note: `เติมอักษรชื่อเรื่อง "${mark}" จาก "${title}"` };
+    }
+
+    function showResult({ cutter, name, label, prev, next, withContext, notes = [] }) {
+        const wm = withWorkMark(cutter);
+        if (wm.note) notes = notes.concat(wm.note);
+        setNotes(notes);
         resultDisplay.classList.remove('center-text', 'is-error');
-        resultDisplay.textContent = cutter;
+        resultDisplay.textContent = wm.full;
         mainLabel.textContent = label;
         mainName.textContent = name;
         contextWrapper.classList.toggle('single-mode', !withContext);
@@ -338,9 +430,15 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
         if (!index) return showMessage(loadFailed[type] ? MSG.loadError : 'กำลังโหลดฐานข้อมูล...', loadFailed[type]);
 
         let query;
+        const notes = [];
         if (type === 'thai') {
             if (!isThaiText(raw)) return showMessage(MSG.needThai, true);
-            query = normalizeThai(raw);
+            const stripped = stripThaiTitles(raw, (n) => hasExactName(index, n));
+            if (stripped.removed.length) {
+                notes.push(`ตัดคำนำหน้าชื่อ "${stripped.removed.join(' ')}" ออก ค้นหาจาก "${stripped.name}"`);
+            }
+            query = normalizeThai(stripped.name);
+            if (!isThaiText(query)) return showMessage(MSG.needThai, true);
         } else {
             query = normalizeLatin(raw);
             if (!isLatinText(query)) return showMessage(MSG.needLatin, true);
@@ -358,6 +456,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
             prev: entries[found.index - 1] || null,
             next: entries[found.index + 1] || null,
             withContext: true,
+            notes,
         });
         if (found.exact) {
             setBadge('exact', '✓ ตรงกับชื่อในตาราง');
@@ -418,14 +517,32 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
         }
     });
 
-    // ---------- ตัวนับผู้เข้าชม (เรียกครั้งเดียว) ----------
+    // ---------- ตัวนับผู้เข้าชม ----------
+    // counterapi.dev v1 ปิดให้บริการแล้ว (ตอบ 410) จึงใช้ Abacus ซึ่งฟรีและไม่ต้องใช้ key
+    // นับครั้งเดียวต่อการเปิดเบราว์เซอร์ (sessionStorage) ครั้งต่อไปแค่อ่านค่า
 
     function initVisitorCounter() {
+        const box = document.querySelector('.visitor-counter');
         const el = $('viewCount');
-        fetch('https://api.counterapi.dev/v1/cutternumber_app_library/visits/up')
-            .then((r) => r.json())
-            .then((d) => { el.textContent = d && d.count ? d.count.toLocaleString() : '-'; })
-            .catch(() => { el.textContent = '-'; });
+        const base = 'https://abacus.jasoncameron.dev';
+        const path = 'thaicutternumber/visits';
+        let counted = false;
+        try { counted = sessionStorage.getItem('visitCounted') === '1'; } catch (e) { /* ปิด storage ไว้ */ }
+
+        fetch(`${base}/${counted ? 'get' : 'hit'}/${path}`)
+            .then((r) => {
+                if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                return r.json();
+            })
+            .then((d) => {
+                if (typeof d.value !== 'number') throw new Error('unexpected response');
+                el.textContent = d.value.toLocaleString();
+                try { sessionStorage.setItem('visitCounted', '1'); } catch (e) { /* ไม่เป็นไร */ }
+            })
+            .catch((err) => {
+                console.warn('โหลดตัวนับผู้เข้าชมไม่สำเร็จ:', err);
+                box.hidden = true; // ซ่อนไปเลย ดีกว่าแสดง "-"
+            });
     }
 
     // ---------- เริ่มต้น ----------
@@ -433,6 +550,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     document.querySelectorAll('input[name="cutterType"]').forEach((r) => r.addEventListener('change', updateMode));
     document.querySelectorAll('input[name="lcDigits"]').forEach((r) => r.addEventListener('change', handleSearch));
     authorInput.addEventListener('input', handleSearch);
+    titleInput.addEventListener('input', handleSearch);
 
     updateMode();
     initVisitorCounter();
@@ -445,5 +563,8 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
 
 // ให้ทดสอบด้วย Node ได้
 if (typeof module !== 'undefined') {
-    module.exports = { buildIndex, searchIndex, lcCutter, normalizeLatin, normalizeThai, splitThaiKey };
+    module.exports = {
+        buildIndex, searchIndex, lcCutter, normalizeLatin, normalizeThai,
+        splitThaiKey, stripThaiTitles, workMark,
+    };
 }

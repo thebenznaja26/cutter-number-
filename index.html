@@ -105,6 +105,11 @@
                 <input type="text" id="authorInput" placeholder="เช่น นิภา, มงคล, สุชาติ..." autocomplete="off" spellcheck="false" autocapitalize="off">
             </div>
 
+            <div class="search-box">
+                <label for="titleInput">ชื่อเรื่อง <span class="optional">(ไม่บังคับ — เติมอักษรชื่อเรื่องท้ายเลข)</span></label>
+                <input type="text" id="titleInput" placeholder="เช่น เรื่องเล่าจากห้องสมุด, The Hobbit" autocomplete="off" spellcheck="false" autocapitalize="off">
+            </div>
+
             <div class="result-box">
                 <h2>ผลลัพธ์เลขคัตเตอร์:</h2>
                 
@@ -136,6 +141,7 @@
 
                 <!-- บอกว่าตรงพอดีหรือใช้รายการใกล้เคียง -->
                 <p class="match-badge" id="matchBadge" role="status" hidden></p>
+                <ul class="note-box" id="noteBox" hidden></ul>
                 
                 <!-- ปุ่มคัดลอก -->
                 <div class="copy-wrapper" id="copyWrapper" hidden>
@@ -146,6 +152,8 @@
             <div class="guide">
                 <h3>วิธีใช้งาน</h3>
                 <p id="guideText">เลือกประเภทของเลขคัตเตอร์ที่ต้องการ แล้วพิมพ์ชื่อผู้แต่ง (สำหรับ LC Cutter ระบบจะข้าม A, An, The อัตโนมัติ)</p>
+                <p>ชื่อภาษาไทย: ระบบตัดคำนำหน้า เช่น นาย นาง ดร. ผศ. ม.ร.ว. ให้อัตโนมัติ (แต่คงคำว่า พระ หลวง ขุน ไว้ตามหลักการลงรายการ)</p>
+                <p>ถ้าใส่ชื่อเรื่อง ระบบจะเติมอักษรตัวแรกของชื่อเรื่องท้ายเลข เช่น ส239 + "เรื่องเล่า" = ส239ร</p>
                 <p>ถ้าไม่พบชื่อตรงตัว ระบบจะใช้รายการที่อยู่ก่อนหน้าในตาราง และแสดงแถบสีเหลืองให้ตรวจสอบ</p>
                 <noscript><p>ต้องเปิดใช้ JavaScript เพื่อค้นหาเลขคัตเตอร์</p></noscript>
             </div>
@@ -157,7 +165,7 @@
     </div>
     
     <!-- ระบบนับผู้เข้าชม (มุมขวาล่าง) แบบใหม่ ทันสมัย -->
-    <div class="visitor-counter" title="จำนวนผู้เข้าใช้งานเว็บไซต์นี้">
+    <div class="visitor-counter" id="visitorCounter" title="จำนวนผู้เข้าใช้งานเว็บไซต์นี้">
         <svg class="view-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>

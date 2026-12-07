@@ -1,0 +1,187 @@
+# ปัญหาในข้อมูลที่รู้แล้วและรอตรวจกับตารางต้นฉบับ (สร้างโดย scripts/check_data.py --update-baseline)
+# ไฟล์|ประเภท|ชื่อ|เลข
+sanborn_cutter.json|dup-number|Frow|F 943
+sanborn_cutter.json|dup-number|Funn|F 943
+sanborn_cutter.json|order|Berh|B 497
+sanborn_cutter.json|order|Feld|F 312
+sanborn_cutter.json|order|Funn|F 943
+sanborn_cutter.json|order|Henry. G.|H 522
+sanborn_cutter.json|order|Hoy|H 867
+thai_cutter.json|dup-name|ขนอบ|ข218
+thai_cutter.json|dup-name|ขนอบ|ช139
+thai_cutter.json|dup-name|จุฬา|จ677
+thai_cutter.json|dup-name|จุฬา|จ678
+thai_cutter.json|dup-name|ชลิดา|ช249
+thai_cutter.json|dup-name|ชลิดา|ช251
+thai_cutter.json|dup-name|ชาดา|ช513
+thai_cutter.json|dup-name|ชาดา|ช515
+thai_cutter.json|dup-name|ซัง|ซ113
+thai_cutter.json|dup-name|ซัง|ซ129
+thai_cutter.json|dup-name|ณรงค์ฤทธิ์|ณ229
+thai_cutter.json|dup-name|ณรงค์ฤทธิ์|ณ231
+thai_cutter.json|dup-name|ดำเนิน|ด484
+thai_cutter.json|dup-name|ดำเนิน|ต361
+thai_cutter.json|dup-name|ตรี|ต181
+thai_cutter.json|dup-name|ตรี|ต229
+thai_cutter.json|dup-name|ตีระพันธ์|ต418
+thai_cutter.json|dup-name|ตีระพันธ์|ต419
+thai_cutter.json|dup-name|ต้น|ต124
+thai_cutter.json|dup-name|ต้น|ต278
+thai_cutter.json|dup-name|นราพร|น235
+thai_cutter.json|dup-name|นราพร|น237
+thai_cutter.json|dup-name|นราภรณ์|น236
+thai_cutter.json|dup-name|นราภรณ์|น238
+thai_cutter.json|dup-name|นิด|น565
+thai_cutter.json|dup-name|นิด|น571
+thai_cutter.json|dup-name|นิติ|น581
+thai_cutter.json|dup-name|นิติ|น711
+thai_cutter.json|dup-name|พิศวาส|พ754
+thai_cutter.json|dup-name|พิศวาส|พ774
+thai_cutter.json|dup-name|ภาณี|ภ426
+thai_cutter.json|dup-name|ภาณี|ภ444
+thai_cutter.json|dup-name|ภาณี|ภ445
+thai_cutter.json|dup-name|รัชฎา|ร326
+thai_cutter.json|dup-name|รัชฎา|ร329
+thai_cutter.json|dup-name|สกล|ส116
+thai_cutter.json|dup-name|สกล|ส127
+thai_cutter.json|dup-name|สระ|ส348
+thai_cutter.json|dup-name|สระ|ส856
+thai_cutter.json|dup-name|อรวรรณ|อ372
+thai_cutter.json|dup-name|อรวรรณ|อ421
+thai_cutter.json|dup-name|อังคณา|อ488
+thai_cutter.json|dup-name|อังคณา|อ491
+thai_cutter.json|dup-name|อัชฌา|อ519
+thai_cutter.json|dup-name|อัชฌา|อ521
+thai_cutter.json|dup-name|อุทัย|อ819
+thai_cutter.json|dup-name|อุทัย|อ844
+thai_cutter.json|dup-name|เขียน|ข751
+thai_cutter.json|dup-name|เขียน|ช763
+thai_cutter.json|dup-name|เขียว|ข769
+thai_cutter.json|dup-name|เขียว|ช765
+thai_cutter.json|dup-name|เซียร|ซ712
+thai_cutter.json|dup-name|เซียร|ซ713
+thai_cutter.json|dup-name|เศรษฐี|ศ851
+thai_cutter.json|dup-name|เศรษฐี|ศ873
+thai_cutter.json|dup-number|ขาม|ข441
+thai_cutter.json|dup-number|ขาล|ข441
+thai_cutter.json|dup-number|คิณวัฒน์|ค419
+thai_cutter.json|dup-number|คิดสัน|ค419
+thai_cutter.json|dup-number|ฆนศิลา|ฆ211
+thai_cutter.json|dup-number|ฆนาคม|ฆ211
+thai_cutter.json|dup-number|งานฌาปนกิจศพ|ง311
+thai_cutter.json|dup-number|งานปฌาปนกิจศพ|ง311
+thai_cutter.json|dup-number|ชัยวิทย์|ช434
+thai_cutter.json|dup-number|ชัยศล|ช434
+thai_cutter.json|dup-number|ชีระ|ช581
+thai_cutter.json|dup-number|ชีวะ|ช581
+thai_cutter.json|dup-number|ญญ่าย|ญ114
+thai_cutter.json|dup-number|ญดา|ญ114
+thai_cutter.json|dup-number|ฐะปาณีย์|ฐ142
+thai_cutter.json|dup-number|ฐัดตาพร|ฐ159
+thai_cutter.json|dup-number|ฐัตย์|ฐ159
+thai_cutter.json|dup-number|ฐัทฒณี|ฐ142
+thai_cutter.json|dup-number|ณรงค์ศรี|ณ249
+thai_cutter.json|dup-number|ณรงค์ศักดิ์|ณ249
+thai_cutter.json|dup-number|ณฤพล|ณ258
+thai_cutter.json|dup-number|ณวพรรณ|ณ258
+thai_cutter.json|dup-number|ณัฐวุฒิ สุทธิสงคราม|ณ362
+thai_cutter.json|dup-number|ณัฐวุธ|ณ362
+thai_cutter.json|dup-number|ผกาวัลย์|ผ126
+thai_cutter.json|dup-number|ผงอน|ผ126
+thai_cutter.json|dup-number|พงศ์จรา|พ116
+thai_cutter.json|dup-number|พงศ์จิรา|พ116
+thai_cutter.json|dup-number|พรธรรม|พ244
+thai_cutter.json|dup-number|พรรณนิภา|พ263
+thai_cutter.json|dup-number|พรรณภา|พ263
+thai_cutter.json|dup-number|พรวัธน์|พ289
+thai_cutter.json|dup-number|พรหมบพิธ|พ289
+thai_cutter.json|dup-number|พรไทย|พ244
+thai_cutter.json|dup-number|มาร์กซ, คาร์ล|ม457
+thai_cutter.json|dup-number|มาร์คอส, เฟอร์ดินัน|ม457
+thai_cutter.json|dup-number|มาร์แชลล์, รอเบอร์ต|ม457
+thai_cutter.json|dup-number|ฤหัส|ฤ999
+thai_cutter.json|dup-number|ฤาทัย|ฤ999
+thai_cutter.json|dup-number|ลมน|ล125
+thai_cutter.json|dup-number|ลมุล|ล125
+thai_cutter.json|dup-number|ละอาง|ล211
+thai_cutter.json|dup-number|ลักษณบุญ|ล211
+thai_cutter.json|dup-number|ลำเลียบ|ล372
+thai_cutter.json|dup-number|ลำเวียง|ล372
+thai_cutter.json|dup-number|ลิงค์เล็ตเตอร์|ล421
+thai_cutter.json|dup-number|ลิชมอนด์|ล421
+thai_cutter.json|dup-number|สอาดศรี|ส493
+thai_cutter.json|dup-number|สอ้าน|ส493
+thai_cutter.json|dup-number|หนังสืออนุสรณ์|ห141
+thai_cutter.json|dup-number|หน่ง|ห141
+thai_cutter.json|dup-number|อิ่มศักดิ์|อ748
+thai_cutter.json|dup-number|อิ่มใจ|อ748
+thai_cutter.json|dup-number|ฮอร์น|ฮ169
+thai_cutter.json|dup-number|ฮอร์นสไตน์|ฮ169
+thai_cutter.json|dup-number|เซ้าท์เธอน|ซ612
+thai_cutter.json|dup-number|เซ้าท์แบมบู|ซ612
+thai_cutter.json|dup-number|เผอิญ|ผ799
+thai_cutter.json|dup-number|เผือกพรรณ|ผ799
+thai_cutter.json|dup-number|เมธินนี|ม737
+thai_cutter.json|dup-number|เมธินี|ม737
+thai_cutter.json|dup-number|เสมา|ส921
+thai_cutter.json|dup-number|เสริญ|ส921
+thai_cutter.json|dup-number|โฮซิน|ฮ979
+thai_cutter.json|dup-number|ไฮส์บรอนเนอร์|ฮ979
+thai_cutter.json|format|วชิรญาณวงศ์, สมเด็จพระสังฆราชเจ้า กรมหลวง|ว
+thai_cutter.json|letter|ขนอบ|ช139
+thai_cutter.json|letter|ขัด|ช364
+thai_cutter.json|letter|ขัวสี|ช453
+thai_cutter.json|letter|ชัณฑ์|ข299
+thai_cutter.json|letter|ชั้ว|ข379
+thai_cutter.json|letter|ชินยินกุ้ย|ซ331
+thai_cutter.json|letter|ชิมรัตน์|ข484
+thai_cutter.json|letter|ซะนะ|ช331
+thai_cutter.json|letter|ซะไม|ช332
+thai_cutter.json|letter|ซะไมพงศ์|ช333
+thai_cutter.json|letter|ฏีกา|ฎ999
+thai_cutter.json|letter|ดัณฑโกศัยสุนทร, หลวง|ต272
+thai_cutter.json|letter|ดำเนิน|ต361
+thai_cutter.json|letter|ด่วย|ต225
+thai_cutter.json|letter|ตำขำ|ด479
+thai_cutter.json|letter|ตำเกิง เสพย์ธรรม|ด474
+thai_cutter.json|letter|ตำเกิง|ด473
+thai_cutter.json|letter|ตำเนิร|ด485
+thai_cutter.json|letter|ติถานนท์|ด529
+thai_cutter.json|letter|ฟักตร์พริ้ง|พ512
+thai_cutter.json|letter|ฟ้อง|พ484
+thai_cutter.json|letter|ภาระเกิด|ก531
+thai_cutter.json|letter|ศัลเวอร์ท, เจมส์|ค271
+thai_cutter.json|letter|เขียน|ช763
+thai_cutter.json|letter|เขียร|ช764
+thai_cutter.json|letter|เขียว|ช765
+thai_cutter.json|letter|เขี่ยวชาญ|ช766
+thai_cutter.json|letter|เขี่ยวพงษ์|ช767
+thai_cutter.json|letter|เขี่ยวสาย|ช769
+thai_cutter.json|letter|เด็ก|ต671
+thai_cutter.json|letter|เด็กเสียง|ต672
+thai_cutter.json|letter|เธอมาร์ก|ร778
+thai_cutter.json|letter|เพื่อนฟุ้ง|ฟ761
+thai_cutter.json|letter|เพื่อนฟ้า|ฟ759
+thai_cutter.json|letter|แตหวา|ด959
+thai_cutter.json|letter|โชวเอียว|ซ949
+thai_cutter.json|letter|โด๊ะ|ต871
+thai_cutter.json|letter|โภมนีย์|ถ874
+thai_cutter.json|letter|ใบบัว|ย921
+thai_cutter.json|letter|ไบ, ไช่|ข889
+thai_cutter.json|letter|ไฝท|ผ951
+thai_cutter.json|order|ขาย|ข419
+thai_cutter.json|order|คิณวัฒน์|ค419
+thai_cutter.json|order|ฆนาคม|ฆ211
+thai_cutter.json|order|ชัยศล|ช434
+thai_cutter.json|order|ผงอน|ผ126
+thai_cutter.json|order|พรรณภา|พ263
+thai_cutter.json|order|พรศรี|พ281
+thai_cutter.json|order|ยุทธิชัย|ย368
+thai_cutter.json|order|ฤา|ฤ199
+thai_cutter.json|order|ลมุล|ล125
+thai_cutter.json|order|ลักษณบุญ|ล211
+thai_cutter.json|order|หนังสืออนุสรณ์|ห141
+thai_cutter.json|order|เผือกพรรณ|ผ799
+thai_cutter.json|order|เผ่าเทพ|ผ723
+thai_cutter.json|order|เพียงใจ|พ944
+thai_cutter.json|order|โฮป|ฮ931
