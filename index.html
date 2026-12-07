@@ -10,12 +10,20 @@
     <meta name="keywords" content="เลขคัตเตอร์, ค้นหาเลขคัตเตอร์, Cutter Number, ห้องสมุด, บรรณารักษ์, การจัดหมวดหมู่หนังสือ, LC Cutter, Sanborn Cutter, เลขผู้แต่ง">
     <meta name="author" content="ชุมชนบรรณารักษ์ไทย">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://thaicutternumber.xyz/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#111111">
     
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thaicutternumber.xyz/">
+    <meta property="og:locale" content="th_TH">
     <meta property="og:title" content="ค้นหาเลขคัตเตอร์ออนไลน์ ฟรี - สำหรับบรรณารักษ์">
     <meta property="og:description" content="เครื่องมือช่วยค้นหาเลขผู้แต่ง (Cutter Number) สำหรับบรรณารักษ์ รองรับภาษาไทยและอังกฤษ">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop"> 
+    <meta property="og:image" content="https://thaicutternumber.xyz/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     
     <!-- Structured Data สำหรับ Google Search -->
     <script type="application/ld+json">
@@ -24,6 +32,7 @@
       "@type": "WebApplication",
       "name": "ระบบค้นหาเลขคัตเตอร์ (Cutter Number)",
       "description": "เครื่องมือค้นหาเลขผู้แต่ง (Cutter Number) สำหรับห้องสมุด รองรับภาษาไทย, Sanborn และ LC Cutter",
+      "url": "https://thaicutternumber.xyz/",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "All",
       "offers": {
@@ -42,21 +51,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- jQuery & GSAP (จำเป็นสำหรับ Button Effect) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- SVG สำหรับ Effect วุ้น (Gooey Effect) ของปุ่ม -->
-    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" class="goo">
-      <defs>
-        <filter id="goo">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
-          <feComposite in="SourceGraphic" in2="goo"/>
-        </filter>
-      </defs>
-    </svg>
+    <!-- ฉากหลัง: ชั้นหนังสือในความมืด + ไฟฉาย (ขยับด้วย transform เท่านั้น ไม่วาดใหม่ทุกเฟรม) -->
+    <div class="scene" aria-hidden="true">
+        <div class="shelf shelf-dark"></div>
+        <div class="shelf shelf-lit shelf-full"></div>
+        <div class="torch"><div class="shelf shelf-lit torch-inner"></div></div>
+        <div class="eyes"></div>
+    </div>
 
     <div class="app-container">
         <header>
@@ -83,7 +87,7 @@
             </div>
 
             <!-- ส่วนเลือกจำนวนหลักของ LC Cutter (ซ่อนไว้ก่อน จะแสดงเมื่อเลือก LC Cutter) -->
-            <div class="search-box" id="lcDigitsContainer" style="display: none;">
+            <div class="search-box" id="lcDigitsContainer" hidden>
                 <label>รูปแบบ LC Cutter</label>
                 <div class="switch-container digit-switch">
                     <input type="radio" id="digit3" name="lcDigits" value="3" checked>
@@ -98,17 +102,17 @@
 
             <div class="search-box">
                 <label for="authorInput">พิมพ์ชื่อผู้แต่ง</label>
-                <input type="text" id="authorInput" placeholder="เช่น นิภา, มงคล, สุชาติ..." autocomplete="off">
+                <input type="text" id="authorInput" placeholder="เช่น นิภา, มงคล, สุชาติ..." autocomplete="off" spellcheck="false" autocapitalize="off">
             </div>
 
             <div class="result-box">
                 <h2>ผลลัพธ์เลขคัตเตอร์:</h2>
                 
                 <!-- ดีไซน์ตารางดัชนี (Index Style) สำหรับแสดง ก่อนหน้า - ปัจจุบัน - ถัดไป -->
-                <div class="context-wrapper single-mode" id="contextWrapper">
+                <div class="context-wrapper single-mode" id="contextWrapper" aria-live="polite" aria-atomic="true">
                     
                     <!-- แถวก่อนหน้า (จะแสดงเมื่อเจอข้อมูลเท่านั้น) -->
-                    <div class="context-row prev-row" id="prevRow" style="display: none;">
+                    <div class="context-row prev-row" id="prevRow" hidden>
                         <div class="label-cell">▲ ก่อนหน้า</div>
                         <div class="name-cell" id="prevName">-</div>
                         <div class="cutter-cell" id="prevCutter">-</div>
@@ -122,36 +126,28 @@
                     </div>
                     
                     <!-- แถวถัดไป (จะแสดงเมื่อเจอข้อมูลเท่านั้น) -->
-                    <div class="context-row next-row" id="nextRow" style="display: none;">
+                    <div class="context-row next-row" id="nextRow" hidden>
                         <div class="label-cell">▼ ถัดไป</div>
                         <div class="name-cell" id="nextName">-</div>
                         <div class="cutter-cell" id="nextCutter">-</div>
                     </div>
 
                 </div>
+
+                <!-- บอกว่าตรงพอดีหรือใช้รายการใกล้เคียง -->
+                <p class="match-badge" id="matchBadge" role="status" hidden></p>
                 
-                <!-- ปุ่ม Copy Effect -->
-                <div class="copy-wrapper" id="copyWrapper" style="display: none;">
-                    <span class="button--bubble__container">
-                      <a href="javascript:void(0)" class="button button--bubble" id="copyButton">
-                        คัดลอก (Copy)
-                      </a>
-                      <span class="button--bubble__effect-container">
-                        <span class="circle top-left"></span>
-                        <span class="circle top-left"></span>
-                        <span class="circle top-left"></span>
-                        <span class="button effect-button"></span>
-                        <span class="circle bottom-right"></span>
-                        <span class="circle bottom-right"></span>
-                        <span class="circle bottom-right"></span>
-                      </span>
-                    </span>
+                <!-- ปุ่มคัดลอก -->
+                <div class="copy-wrapper" id="copyWrapper" hidden>
+                    <button type="button" class="copy-button" id="copyButton">คัดลอก (Copy)</button>
                 </div>
             </div>
             
             <div class="guide">
                 <h3>วิธีใช้งาน</h3>
                 <p id="guideText">เลือกประเภทของเลขคัตเตอร์ที่ต้องการ แล้วพิมพ์ชื่อผู้แต่ง (สำหรับ LC Cutter ระบบจะข้าม A, An, The อัตโนมัติ)</p>
+                <p>ถ้าไม่พบชื่อตรงตัว ระบบจะใช้รายการที่อยู่ก่อนหน้าในตาราง และแสดงแถบสีเหลืองให้ตรวจสอบ</p>
+                <noscript><p>ต้องเปิดใช้ JavaScript เพื่อค้นหาเลขคัตเตอร์</p></noscript>
             </div>
         </main>
         
@@ -169,7 +165,6 @@
         <span class="vc-text">ผู้เข้าชม:</span> 
         <strong id="viewCount">...</strong> 
     </div>
-    
-    <script src="script.js"></script>
+
 </body>
 </html>
