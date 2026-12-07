@@ -5,6 +5,10 @@
     padding: 0;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 html {
     height: 100%;
 }
@@ -20,8 +24,35 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
-    position: relative; 
-    --color-0: #fff;
+    position: relative;
+    background-color: #111;
+}
+
+/* ==================================
+   ฉากหลัง: ชั้นหนังสือ + ไฟฉาย
+   - วาดลวดลายชั้นหนังสือครั้งเดียว (ไม่มีการวาดใหม่ทุกเฟรม)
+   - ไฟฉายขยับด้วย transform และ opacity เท่านั้น ซึ่งการ์ดจอจัดการเองได้
+     (เดิมใช้ clip-path เคลื่อนไหวทั้งจอ + backdrop-filter เบลอทับ
+      ทำให้ต้องวาดใหม่และเบลอใหม่ทุกเฟรม กินทั้ง RAM และ CPU)
+   ================================== */
+.scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+.shelf {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #111;
+    background-size: 300px 150px;
+    background-position: center bottom;
     --color-1: #111;
     --color-2: #222;
     --color-3: #333;
@@ -31,89 +62,132 @@ body {
     --color-7: #871a1a;
     --color-8: #ff6347;
     --color-9: #ff3814;
-    background-color: var(--color-1);
+}
+
+.shelf-dark {
     background-image: linear-gradient( to top, var(--color-2) 5%, var(--color-1) 6%, var(--color-1) 7%, transparent 7% ), linear-gradient(to bottom, var(--color-1) 30%, transparent 80%), linear-gradient(to right, var(--color-2), var(--color-4) 5%, transparent 5%), linear-gradient( to right, transparent 6%, var(--color-2) 6%, var(--color-4) 9%, transparent 9% ), linear-gradient( to right, transparent 27%, var(--color-2) 27%, var(--color-4) 34%, transparent 34% ), linear-gradient( to right, transparent 51%, var(--color-2) 51%, var(--color-4) 57%, transparent 57% ), linear-gradient(to bottom, var(--color-1) 35%, transparent 35%), linear-gradient( to right, transparent 42%, var(--color-2) 42%, var(--color-4) 44%, transparent 44% ), linear-gradient( to right, transparent 45%, var(--color-2) 45%, var(--color-4) 47%, transparent 47% ), linear-gradient( to right, transparent 48%, var(--color-2) 48%, var(--color-4) 50%, transparent 50% ), linear-gradient( to right, transparent 87%, var(--color-2) 87%, var(--color-4) 91%, transparent 91% ), linear-gradient(to bottom, var(--color-1) 37.5%, transparent 37.5%), linear-gradient( to right, transparent 14%, var(--color-2) 14%, var(--color-4) 20%, transparent 20% ), linear-gradient(to bottom, var(--color-1) 40%, transparent 40%), linear-gradient( to right, transparent 10%, var(--color-2) 10%, var(--color-4) 13%, transparent 13% ), linear-gradient( to right, transparent 21%, var(--color-2) 21%, #1a1a1a 25%, transparent 25% ), linear-gradient( to right, transparent 58%, var(--color-2) 58%, var(--color-4) 64%, transparent 64% ), linear-gradient( to right, transparent 92%, var(--color-2) 92%, var(--color-4) 95%, transparent 95% ), linear-gradient(to bottom, var(--color-1) 48%, transparent 48%), linear-gradient( to right, transparent 96%, var(--color-2) 96%, #1a1a1a 99%, transparent 99% ), linear-gradient( to bottom, transparent 68.5%, transparent 76%, var(--color-1) 76%, var(--color-1) 77.5%, transparent 77.5%, transparent 86%, var(--color-1) 86%, var(--color-1) 87.5%, transparent 87.5% ), linear-gradient( to right, transparent 35%, var(--color-2) 35%, var(--color-4) 41%, transparent 41% ), linear-gradient(to bottom, var(--color-1) 68%, transparent 68%), linear-gradient( to right, transparent 78%, var(--color-3) 78%, var(--color-3) 80%, transparent 80%, transparent 82%, var(--color-3) 82%, var(--color-3) 83%, transparent 83% ), linear-gradient( to right, transparent 66%, var(--color-2) 66%, var(--color-4) 85%, transparent 85% );
-    background-size: 300px 150px;
-    background-position: center bottom;
-    background-attachment: fixed;
 }
 
-body:before {
-    content: "";
-    width: 100%;
-    height: 100%;
-    position: fixed;
-    inset: 0;
-    background-color: var(--color-1);
+.shelf-lit {
     background-image: linear-gradient( to top, var(--color-5) 5%, var(--color-1) 6%, var(--color-1) 7%, transparent 7% ), linear-gradient(to bottom, var(--color-1) 30%, transparent 30%), linear-gradient(to right, var(--color-6), var(--color-7) 5%, transparent 5%), linear-gradient( to right, transparent 6%, var(--color-8) 6%, var(--color-9) 9%, transparent 9% ), linear-gradient( to right, transparent 27%, #556b2f 27%, #39481f 34%, transparent 34% ), linear-gradient( to right, transparent 51%, #fa8072 51%, #f85441 57%, transparent 57% ), linear-gradient(to bottom, var(--color-1) 35%, transparent 35%), linear-gradient( to right, transparent 42%, #008080 42%, #004d4d 44%, transparent 44% ), linear-gradient( to right, transparent 45%, #008080 45%, #004d4d 47%, transparent 47% ), linear-gradient( to right, transparent 48%, #008080 48%, #004d4d 50%, transparent 50% ), linear-gradient( to right, transparent 87%, #789 87%, #4f5d6a 91%, transparent 91% ), linear-gradient(to bottom, var(--color-1) 37.5%, transparent 37.5%), linear-gradient( to right, transparent 14%, #bdb76b 14%, #989244 20%, transparent 20% ), linear-gradient(to bottom, var(--color-1) 40%, transparent 40%), linear-gradient( to right, transparent 10%, #808000 10%, #4d4d00 13%, transparent 13% ), linear-gradient( to right, transparent 21%, #8b4513 21%, #5e2f0d 25%, transparent 25% ), linear-gradient( to right, transparent 58%, #8b4513 58%, #5e2f0d 64%, transparent 64% ), linear-gradient( to right, transparent 92%, #2f4f4f 92%, #1c2f2f 95%, transparent 95% ), linear-gradient(to bottom, var(--color-1) 48%, transparent 48%), linear-gradient( to right, transparent 96%, #2f4f4f 96%, #1c2f2f 99%, transparent 99% ), linear-gradient( to bottom, transparent 68.5%, transparent 76%, var(--color-1) 76%, var(--color-1) 77.5%, transparent 77.5%, transparent 86%, var(--color-1) 86%, var(--color-1) 87.5%, transparent 87.5% ), linear-gradient( to right, transparent 35%, #cd5c5c 35%, #bc3a3a 41%, transparent 41% ), linear-gradient(to bottom, var(--color-1) 68%, transparent 68%), linear-gradient( to right, transparent 78%, #bc8f8f 78%, #bc8f8f 80%, transparent 80%, transparent 82%, #bc8f8f 82%, #bc8f8f 83%, transparent 83% ), linear-gradient( to right, transparent 66%, #a52a2a 66%, #7c2020 85%, transparent 85% );
-    background-size: 300px 150px;
-    background-position: center bottom;
-    clip-path: circle(150px at center center);
-    animation: flashlight 30s ease-in-out infinite; 
-    z-index: 0;
 }
 
-body:after {
-    content: "";
+/* ไฟเปิดเต็มจอช่วงหนึ่งของแอนิเมชัน (เปลี่ยนแค่ opacity) */
+.shelf-full {
+    opacity: 0;
+    animation: lights-on 30s ease-in-out infinite;
+}
+
+/* วงไฟฉาย: กล่องกลม 300px ขยับไปมา ส่วนลวดลายข้างในขยับสวนทาง
+   จึงดูเหมือนลวดลายอยู่กับที่ และเห็นเฉพาะส่วนที่ไฟส่องถึง */
+.torch {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden;
+    will-change: transform, opacity;
+    animation: torch-move 30s ease-in-out infinite, torch-flicker 30s linear infinite;
+}
+
+.torch-inner {
+    will-change: transform;
+    animation: torch-counter 30s ease-in-out infinite;
+}
+
+.eyes {
+    position: absolute;
     width: 25px;
     height: 10px;
-    position: fixed;
     left: calc(50% + 59px);
     bottom: 100px;
+    opacity: 0;
     background-repeat: no-repeat;
     background-image: radial-gradient(circle, #fff 50%, transparent 50%), radial-gradient(circle, #fff 50%, transparent 50%);
     background-size: 10px 10px;
     background-position: left center, right center;
     animation: eyes 30s infinite;
-    z-index: 1;
 }
 
-@keyframes flashlight {
-    0%   { clip-path: circle(150px at -10% -10%); opacity: 1; }
-    10%  { clip-path: circle(180px at 20% 30%); opacity: 1; }
-    20%  { clip-path: circle(120px at 70% 10%); opacity: 1; }
-    30%  { clip-path: circle(160px at 80% 60%); opacity: 1; }
-    35%  { clip-path: circle(150px at 30% 80%); opacity: 1; }
-    40%  { clip-path: circle(150px at 60% 86%); opacity: 1; }
-    40.5%{ clip-path: circle(150px at 60% 86%); opacity: 0.2; } 
-    41%  { clip-path: circle(150px at 60% 86%); opacity: 1; }
-    41.5%{ clip-path: circle(150px at 60% 86%); opacity: 0.2; } 
-    42%  { clip-path: circle(150px at 60% 86%); opacity: 1; }
-    46%  { clip-path: circle(150px at 60% 86%); opacity: 1; } 
-    47%  { clip-path: circle(180px at 60% 86%); opacity: 1; }
-    52%  { clip-path: circle(130px at 20% 50%); opacity: 1; }
-    58%  { clip-path: circle(160px at 80% 40%); opacity: 1; }
-    64%  { clip-path: circle(150px at 50% 50%); opacity: 1; } 
-    64.5%{ clip-path: circle(150px at 50% 50%); opacity: 0; }
-    65%  { clip-path: circle(150px at 50% 50%); opacity: 1; }
-    65.5%{ clip-path: circle(150px at 50% 50%); opacity: 0; }
-    66%  { clip-path: circle(150px at 50% 50%); opacity: 1; }
-    66.5%{ clip-path: circle(150px at 50% 50%); opacity: 0; }
-    67%  { clip-path: circle(200vw at 50% 50%); opacity: 1; } 
-    82%  { clip-path: circle(200vw at 50% 50%); opacity: 1; } 
-    83%  { clip-path: circle(150px at 50% 50%); opacity: 1; } 
-    88%  { clip-path: circle(180px at 15% 15%); opacity: 1; }
-    94%  { clip-path: circle(120px at 85% 85%); opacity: 1; }
-    100% { clip-path: circle(150px at 150% 150%); opacity: 1; }
+@keyframes torch-move {
+    0% { transform: translate(calc(-10vw - 150px), calc(-10vh - 150px)); }
+    10% { transform: translate(calc(20vw - 150px), calc(30vh - 150px)); }
+    20% { transform: translate(calc(70vw - 150px), calc(10vh - 150px)); }
+    30% { transform: translate(calc(80vw - 150px), calc(60vh - 150px)); }
+    35% { transform: translate(calc(30vw - 150px), calc(80vh - 150px)); }
+    40% { transform: translate(calc(60vw - 150px), calc(86vh - 150px)); }
+    46% { transform: translate(calc(60vw - 150px), calc(86vh - 150px)); }
+    47% { transform: translate(calc(60vw - 150px), calc(86vh - 150px)); }
+    52% { transform: translate(calc(20vw - 150px), calc(50vh - 150px)); }
+    58% { transform: translate(calc(80vw - 150px), calc(40vh - 150px)); }
+    64% { transform: translate(calc(50vw - 150px), calc(50vh - 150px)); }
+    83% { transform: translate(calc(50vw - 150px), calc(50vh - 150px)); }
+    88% { transform: translate(calc(15vw - 150px), calc(15vh - 150px)); }
+    94% { transform: translate(calc(85vw - 150px), calc(85vh - 150px)); }
+    100% { transform: translate(calc(150vw - 150px), calc(150vh - 150px)); }
+}
+
+@keyframes torch-counter {
+    0% { transform: translate(calc(150px - -10vw), calc(150px - -10vh)); }
+    10% { transform: translate(calc(150px - 20vw), calc(150px - 30vh)); }
+    20% { transform: translate(calc(150px - 70vw), calc(150px - 10vh)); }
+    30% { transform: translate(calc(150px - 80vw), calc(150px - 60vh)); }
+    35% { transform: translate(calc(150px - 30vw), calc(150px - 80vh)); }
+    40% { transform: translate(calc(150px - 60vw), calc(150px - 86vh)); }
+    46% { transform: translate(calc(150px - 60vw), calc(150px - 86vh)); }
+    47% { transform: translate(calc(150px - 60vw), calc(150px - 86vh)); }
+    52% { transform: translate(calc(150px - 20vw), calc(150px - 50vh)); }
+    58% { transform: translate(calc(150px - 80vw), calc(150px - 40vh)); }
+    64% { transform: translate(calc(150px - 50vw), calc(150px - 50vh)); }
+    83% { transform: translate(calc(150px - 50vw), calc(150px - 50vh)); }
+    88% { transform: translate(calc(150px - 15vw), calc(150px - 15vh)); }
+    94% { transform: translate(calc(150px - 85vw), calc(150px - 85vh)); }
+    100% { transform: translate(calc(150px - 150vw), calc(150px - 150vh)); }
+}
+
+@keyframes torch-flicker {
+    0%, 40%   { opacity: 1; }
+    40.5%     { opacity: 0.2; }
+    41%       { opacity: 1; }
+    41.5%     { opacity: 0.2; }
+    42%, 64%  { opacity: 1; }
+    64.5%     { opacity: 0; }
+    65%       { opacity: 1; }
+    65.5%     { opacity: 0; }
+    66%, 100% { opacity: 1; }
+}
+
+@keyframes lights-on {
+    0%, 66.5% { opacity: 0; }
+    67%, 82%  { opacity: 1; }
+    83%, 100% { opacity: 0; }
 }
 
 @keyframes eyes {
-    0%, 39% { opacity: 0; transform: scaleY(1); background-image: radial-gradient(circle, #fff 50%, transparent 50%), radial-gradient(circle, #fff 50%, transparent 50%); filter: none; }
-    40%   { opacity: 1; transform: scaleY(1); background-image: radial-gradient(circle, #fff 50%, transparent 50%), radial-gradient(circle, #fff 50%, transparent 50%); filter: none; }
-    41.5% { transform: scaleY(1); } 
-    42%   { transform: scaleY(0); } 
-    42.5% { transform: scaleY(1); background-image: radial-gradient(circle, #ff0000 50%, transparent 50%), radial-gradient(circle, #ff0000 50%, transparent 50%); filter: drop-shadow(0 0 10px #ff0000); } 
-    45%   { opacity: 1; }
+    0%, 39% { opacity: 0; transform: scaleY(1); }
+    40%     { opacity: 1; transform: scaleY(1); }
+    41.5%   { transform: scaleY(1); }
+    42%     { transform: scaleY(0); }
+    42.5%   { transform: scaleY(1); background-image: radial-gradient(circle, #ff0000 50%, transparent 50%), radial-gradient(circle, #ff0000 50%, transparent 50%); }
+    45%     { opacity: 1; }
     46%, 100% { opacity: 0; }
+}
+
+/* ผู้ที่ตั้งค่าลดการเคลื่อนไหว: แสดงชั้นหนังสือนิ่ง ๆ ไม่มีแอนิเมชัน */
+@media (prefers-reduced-motion: reduce) {
+    .torch, .shelf-full, .eyes {
+        display: none;
+    }
 }
 
 /* Main Application Container */
 .app-container {
     max-width: 600px;
     width: 100%;
-    background: rgba(10, 25, 47, 0.7); 
-    backdrop-filter: blur(10px); 
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(10, 25, 47, 0.9);
+    position: relative;
     border: 1px solid rgba(52, 152, 219, 0.3);
     padding: 30px;
     border-radius: 20px;
@@ -407,9 +481,7 @@ footer {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background: rgba(10, 25, 47, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(10, 25, 47, 0.9);
     border: 1px solid rgba(144, 254, 181, 0.2);
     padding: 10px 18px;
     border-radius: 30px; 
@@ -419,7 +491,7 @@ footer {
     display: flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease;
     cursor: default;
 }
 
@@ -450,133 +522,87 @@ footer {
 }
 
 @keyframes pulse-glow {
-    0% { transform: scale(1); opacity: 0.8; filter: drop-shadow(0 0 2px rgba(144,254,181,0.2)); }
-    50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 6px rgba(144,254,181,0.8)); }
-    100% { transform: scale(1); opacity: 0.8; filter: drop-shadow(0 0 2px rgba(144,254,181,0.2)); }
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 1; }
 }
 
 /* ==================================
-   Copy Button Styles
+   Match Badge (ตรงพอดี / ใกล้เคียง)
    ================================== */
-@keyframes hue-rotate {
-  from { filter: hue-rotate(0deg); }
-  to { filter: hue-rotate(360deg); }
+.match-badge {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
 }
 
+.match-badge.exact {
+    color: #90feb5;
+    background: rgba(46, 204, 113, 0.12);
+    border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.match-badge.nearest {
+    color: #ffd166;
+    background: rgba(243, 156, 18, 0.12);
+    border: 1px solid rgba(243, 156, 18, 0.45);
+}
+
+.match-badge.calc {
+    color: #a5d8ff;
+    background: rgba(52, 152, 219, 0.12);
+    border: 1px solid rgba(52, 152, 219, 0.4);
+}
+
+.main-result .cutter-cell.is-error {
+    color: #ff6b6b;
+}
+
+/* ==================================
+   Copy Button
+   ================================== */
 .copy-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
 }
 
-.button--bubble__container {
-  position: relative;
-  display: inline-block;
-  animation: hue-rotate 10s linear infinite; 
+.copy-button {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 15px 30px;
+    border: 1px solid rgba(144, 254, 181, 0.4);
+    border-radius: 8px;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
 
-.button {
-  -webkit-font-smoothing: antialiased;
-  background-color: #222;
-  border: none;
-  color: #fff;
-  display: inline-block;
-  font-family: 'Sarabun', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  user-select: none;
-  letter-spacing: 1px;
-  padding: 15px 30px;
-  text-transform: uppercase;
-  transition: all 0.1s ease-out;
-  border-radius: 8px;
-  cursor: pointer;
+.copy-button:hover,
+.copy-button:focus-visible {
+    background: #90feb5;
+    color: #222;
+    outline: none;
 }
 
-.button:hover {
-  background-color: #90feb5;
-  color: #222;
+.copy-button:active {
+    transform: scale(0.95);
 }
 
-.button:active {
-  transform: scale(0.95);
+.copy-button.copied {
+    background: #2ecc71;
+    color: #fff;
 }
 
-.button--bubble {
-  position: relative;
-  z-index: 2;
-  color: white;
-  background: #222;
-}
-
-.button--bubble:hover {
-  background: #90feb5;
-  color: #222;
-}
-
-.button--bubble:hover + .button--bubble__effect-container .circle {
-  background: #44eb7f; 
-}
-
-.button--bubble:hover + .button--bubble__effect-container .button {
-  background: #44eb7f;
-}
-
-.button--bubble:active + .button--bubble__effect-container {
-  transform: scale(0.95);
-}
-
-.button--bubble__container .effect-button {
-  position: absolute;
-  width: 50%;
-  height: 25%;
-  top: 50%;
-  left: 25%;
-  z-index: 1;
-  transform: translateY(-50%);
-  background: #222;
-  transition: background 0.1s ease-out;
-}
-
-.button--bubble__effect-container {
-  position: absolute;
-  display: block;
-  width: 200%;
-  height: 400%;
-  top: -150%;
-  left: -50%;
-  -webkit-filter: url("#goo");
-  filter: url("#goo");
-  transition: all 0.1s ease-out;
-  pointer-events: none;
-}
-
-.button--bubble__effect-container .circle {
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  border-radius: 15px;
-  background: #222;
-  transition: background 0.1s ease-out;
-}
-
-.button--bubble__effect-container .circle.top-left {
-  top: 40%;
-  left: 27%;
-}
-
-.button--bubble__effect-container .circle.bottom-right {
-  bottom: 40%;
-  right: 27%;
-}
-
-.goo {
-  position: absolute;
-  visibility: hidden;
-  width: 1px;
-  height: 1px;
+.copy-button.failed {
+    background: #e74c3c;
+    color: #fff;
 }
 
 /* ==================================
@@ -624,7 +650,7 @@ footer {
         font-size: 14px;
     }
     
-    .button {
+    .copy-button {
         padding: 12px 24px;
         font-size: 14px;
     }
